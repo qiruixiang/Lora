@@ -816,35 +816,43 @@ This procedure enables RS-coded LoRa simulations over GF(2^8), GF(2^10), and GF(
 
 # Running the Simulations
 
-Place the following files in the same MATLAB working directory:
+The repository contains two independent simulation directories:
 
-```text
-README.md
-lora_ldpc_test.m
-lora_RS_test.m
-NR_H.m
-genChirp.m
-```
+* **`lora_ldpc_test/`** contains the LDPC simulation files:
 
-Run the LDPC simulation using
+  * `lora_ldpc_test.m`
+  * `NR_H.m`
+  * `BG1.mat`
+  * `BG2.mat`
+  * `genChirp.m`
 
-```matlab
-run('lora_ldpc_test.m');
-```
+* **`lora_RS_test/`** contains the RS simulation files:
 
-Run the RS simulation using
+  * `lora_RS_test.m`
+  * `genChirp.m`
 
-```matlab
-run('lora_RS_test.m');
-```
+The LDPC and RS simulations should be run independently from their respective directories. Please keep all files in their original directories because the main simulation scripts depend on the accompanying functions and data files.
 
-Each script displays a MATLAB table containing:
 
-- `Eb/N0`
-- Corresponding sample-level SNR
-- BER before decoding
-- BER after decoding
+Running the LDPC Simulation
 
+In MATLAB, set the current working directory to lora_ldpc_test/, or run:
+
+cd('path/to/Lora/lora_ldpc_test')
+lora_ldpc_test
+
+The files NR_H.m, BG1.mat, and BG2.mat are used to construct the LDPC parity-check matrices. Therefore, these files should remain in the same directory as lora_ldpc_test.m.
+
+Running the RS Simulation
+
+In MATLAB, set the current working directory to lora_RS_test/, or run:
+
+cd('path/to/Lora/lora_RS_test')
+lora_RS_test
+
+The RS simulation can be configured for different spreading factors, Galois fields, codeword lengths, message lengths, and code rates by modifying the parameter section at the beginning of lora_RS_test.m.
+
+Before running either simulation, check the corresponding MATLAB script and adjust the spreading factor, coding parameters, (E_b/N_0) range, and number of Monte Carlo runs as required.
 ## Reproducibility Notes
 
 
